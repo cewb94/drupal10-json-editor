@@ -1,0 +1,6 @@
+name: 'JSON Editor'
+type: module
+description: 'Provides a JSON Editor block for building forms from JSON Schema.'
+core_version_requirement: '^10 || ^11'
+package: 'Custom'
+version: 1.0

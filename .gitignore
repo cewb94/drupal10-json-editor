@@ -1,0 +1,10 @@
+# Ignore Drupal temporary files
+*.log
+*.cache
+
+# Ignore vendor if ever added
+/vendor/
+
+# Ignore IDE/editor files
+/.idea/
+/.vscode/

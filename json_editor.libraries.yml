@@ -1,0 +1,13 @@
+editor:
+  version: 1.x
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/@json-editor/json-editor@latest/dist/jsoneditor.min.css:
+        type: external
+  js:
+    https://cdn.jsdelivr.net/npm/@json-editor/json-editor@latest/dist/jsoneditor.min.js:
+      type: external
+    js/json-editor-init.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
