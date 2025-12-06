@@ -15,12 +15,14 @@ use Drupal\Core\Form\FormStateInterface;
  *   category = @Translation("JSON & Forms")
  * )
  */
-class JsonEditorBlock extends BlockBase {
+class JsonEditorBlock extends BlockBase
+{
 
   /**
    * {@inheritdoc}
    */
-  public function defaultConfiguration() {
+  public function defaultConfiguration()
+  {
     return [
       'schema' => "{\n  \"title\": \"Example\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": {\"type\": \"string\"},\n    \"age\": {\"type\": \"integer\"}\n  }\n}",
       'startval' => "{\n  \"name\": \"Yaqoub\",\n  \"age\": 30\n}",
@@ -35,7 +37,8 @@ class JsonEditorBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
-  public function blockForm($form, FormStateInterface $form_state) {
+  public function blockForm($form, FormStateInterface $form_state)
+  {
     $config = $this->getConfiguration();
 
     $form['schema'] = [
@@ -66,11 +69,14 @@ class JsonEditorBlock extends BlockBase {
       '#type' => 'select',
       '#title' => $this->t('Theme'),
       '#options' => [
-        '' => $this->t('- Default -'),
-        'html' => 'html',
-        'bootstrap' => 'bootstrap',
-        'spectre' => 'spectre',
-        'barebones' => 'barebones',
+        ''           => $this->t('- Default -'),
+        'bootstrap3' => 'bootstrap3',
+        'bootstrap4' => 'bootstrap4',
+        'bootstrap5' => 'bootstrap5',
+        'html'       => 'html',
+        'spectre'    => 'spectre',
+        'tailwind'   => 'tailwind',
+        'barebones'  => 'barebones',
       ],
       '#default_value' => $config['theme'],
     ];
@@ -119,7 +125,8 @@ class JsonEditorBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
-  public function blockSubmit($form, FormStateInterface $form_state) {
+  public function blockSubmit($form, FormStateInterface $form_state)
+  {
     $values = $form_state->getValues();
 
     $this->setConfigurationValue('schema', $values['schema']);
@@ -134,7 +141,8 @@ class JsonEditorBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
-  public function build() {
+  public function build()
+  {
     $config = $this->getConfiguration();
 
     // Create a unique-ish instance key so multiple blocks can coexist.
@@ -164,5 +172,4 @@ class JsonEditorBlock extends BlockBase {
 
     return $build;
   }
-
 }
